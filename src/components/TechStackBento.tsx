@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { SKILLS } from '../data/portfolioData';
-import { Quote, Sparkles, Code, Cpu } from 'lucide-react';
+import { Quote, Code } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const TechStackBento: React.FC = () => {
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const techDescriptions: Record<string, string> = {
     'REACT.JS': 'Frontend web applications, component architecture, hooks, state management.',
@@ -20,15 +22,18 @@ export const TechStackBento: React.FC = () => {
   };
 
   return (
-    <section className="py-20 sm:py-28 px-4 sm:px-8 md:px-16 max-w-[1280px] mx-auto">
+    <section className="py-20 sm:py-28 px-4 sm:px-8 md:px-16 max-w-[1280px] mx-auto" id="skills">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
         
         {/* Left Bento: Skills Grid */}
         <div className="md:col-span-2 bg-[#1A1A1A] p-8 sm:p-12 border border-white/5 relative overflow-hidden flex flex-col justify-between">
           <div className="relative z-10">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white uppercase mb-8 tracking-tight">
-              SKILLS & <span className="text-[#E6192E]">STACK</span>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white uppercase mb-3 tracking-tight">
+              {t.skills.sectionTitle}
             </h2>
+            <p className="font-['Outfit'] text-white/60 text-sm sm:text-base mb-8">
+              {t.skills.subtitle}
+            </p>
 
             {/* Tech Chips */}
             <div className="flex flex-wrap gap-3 sm:gap-4">

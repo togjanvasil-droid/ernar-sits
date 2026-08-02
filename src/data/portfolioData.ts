@@ -1,6 +1,6 @@
 import { Project, Service, WorkExperience, Award, GalleryItem } from '../types';
 
-export const PORTRAIT_IMAGE = "https://lh3.googleusercontent.com/aida/AP1WRLtRLycoM0EKziiCWYogVSeDlLNfgWPBVt4AZ9tgnd5EYAqDSosgAJ3TIYXykBPoQrHbRDQqpIjQNvAJRnLPHiOq1gl1ANHfqMpFRjDpYDrIc1uWcb7hrRsExbzczDhk_xj9MTpkc1jRoQFQ8oeKfVit1V6LrVUWkmkYR6eHJW87cOZCGUrIO6fPO0O0fN_h0iAjkjz1xtR44PkBBdOeaDpw_aP7hYFKMMccJBya2oygPWtkK6PRphVY3g";
+export const PORTRAIT_IMAGE = "/portrait.png";
 
 export const SERVICES: Service[] = [
   {
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     image: 'https://lh3.googleusercontent.com/aida/AP1WRLsPaTOyWILuez_EiJSU59lIylf9wdwtmVm4WeCNiq0xjPxbi_hB7KKAhs4gy717DJfWXXTou3GFmYWY84XxxREcHjFliOi-g8IujlihaO7EgtDFOEJKOki5BmSyQd7Kgfh-OEQ9-Clq2bwnYGpG4er1r7MJb6-0cRcgMkrV1W4aML1Iy82YK_SmWubXdQCsgnGkQlfDdsH-hAcPd-v_vN74KUk41NaIfjGwR9seG6meZoVlVmGW0VfL4',
     tags: ['React', 'Three.js', 'Node.js', '3D STL', 'Tailwind CSS'],
     liveUrl: 'https://pibots.in',
-    githubUrl: 'https://github.com/shadinkappachali/pibots-platform',
+    githubUrl: 'https://github.com/nasirernar/pibots-platform',
     is3D: true,
     features: [
       'Interactive 3D Three.js STL Model Renderer',
@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     image: 'https://lh3.googleusercontent.com/aida/AP1WRLul-xsQUXur6nvYVNQTaaJ5_BTn9cC7x9ASsiTkmKo2K6_OyhBfEpV3siqAufWFqEuDnazX-tW9JUIVAT5pai1HCiD-nSsx9USqLU7tQsWmjH4XfoQne8OSuclI0Szq8zfUQ1hLKfusN-jWqFhej7t1wAFnBzrRrx6DcVS4tqeyVZbBvWg1-WCHAlR7yIlQPd6vcQNlDeR4VVNPHNJIFOEKuWryMtN9Veqj-zBi9dwa0_sqys_tvB3DjC4',
     tags: ['Next.js', 'TypeScript', 'Tailwind', 'Recharts', 'PostgreSQL'],
     liveUrl: 'https://nexqglobal.com',
-    githubUrl: 'https://github.com/shadinkappachali/nexq-dashboard',
+    githubUrl: 'https://github.com/nasirernar/nexq-dashboard',
     features: [
       'Real-time Revenue & Active Clients Telemetry',
       'MEX315 Operations Control Center',
@@ -124,7 +124,7 @@ export const PROJECTS: Project[] = [
     description: 'Smart automated attendance system combining embedded ESP32-CAM video streaming with Python OpenCV facial recognition algorithms.',
     image: 'https://lh3.googleusercontent.com/aida/AP1WRLtNgYic47F_2KCRCXjPpAcPnQskt_unlhcNWg9CKpe_6ntMOE75jG8DA-zuR09Sps28tDSOuLu0m8jT_OuYkzy3Gn_6aFzK3h4HftHeqQ65k29psDpCw4waEXXHvYGLuue_Nvdg6U1EC9je4dEPAN1M3CdLU4LpB0VhVxP_wescb6so8BgFj7AtpaSUwveMP3OTZEtGfLoAK78rnDRJS8k0QBgyejD5c5ve7D_wn89UiAP6Si1Cpkv7Tg',
     tags: ['Python', 'OpenCV', 'ESP32-CAM', 'Flask', 'SQLite'],
-    githubUrl: 'https://github.com/shadinkappachali/roompulse-attendance',
+    githubUrl: 'https://github.com/nasirernar/roompulse-attendance',
     features: [
       'Real-time ESP32-CAM MJPEG Video Stream Processing',
       'Deep Neural Network Face Detection & Matching',
@@ -142,7 +142,7 @@ export const PROJECTS: Project[] = [
     image: 'https://lh3.googleusercontent.com/aida/AP1WRLtALbAGi0nOONfHWs1BsEzxEB9BxLvXU8293g5JwGGKLkqcAW7rXOQbnAHFckisfJH0L6VrNf0gzIfT-zdUu5BSQ_8CIGbEWlRulY3c4aigwkz7Lv4lJYO7lNrzVTh-jAVsSQvB9hzCzm_coA_OKzFDKfEIo0a5fiS6zv8MYHISOZmc30rUFZbFfQS0SXt3oN5O4HjDBhUt7JfzXXJvL9yu-XJjw7FpU3ssYI2PsXka9mvFzgmjNZ_1bhM',
     tags: ['Next.js', 'Framer Motion', '3D Product Canvas', 'Stripe UI'],
     liveUrl: 'https://hotwheels-demo.vercel.app',
-    githubUrl: 'https://github.com/shadinkappachali/hotwheels-3d',
+    githubUrl: 'https://github.com/nasirernar/hotwheels-3d',
     features: [
       'High-velocity 3D Model Inspection Canvas',
       'Interactive Spec Breakdown & Customizer',

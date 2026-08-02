@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Mail, Link as LinkIcon, Code, MapPin, Send, CheckCircle2, Copy } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,32 +25,31 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-8 md:px-16 bg-[#0A0404] relative overflow-hidden" id="contact">
+    <section className="py-24 sm:py-32 px-4 sm:px-8 md:px-16 bg-[#0A0404]/85 backdrop-blur-sm relative overflow-hidden" id="contact">
       <div className="relative z-10 max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
         
         {/* Left Headline & Form Trigger */}
         <div className="lg:col-span-7 space-y-8">
-          <h2 className="font-display text-[64px] sm:text-[90px] md:text-[110px] leading-[0.9] text-white uppercase tracking-tighter">
-            LET'S BUILD<br />
-            <span className="text-[#E6192E] drop-shadow-[0_0_20px_rgba(230,25,46,0.3)]">TOGETHER</span>
+          <h2 className="font-display text-[56px] sm:text-[80px] md:text-[96px] leading-[0.95] text-white uppercase tracking-tighter">
+            {t.contact.title}
           </h2>
 
           <p className="font-['Outfit'] text-base sm:text-lg text-white/60 max-w-lg leading-relaxed">
-            Open for full-stack web development roles, Next.js / React projects, AI & IoT solutions, robotics workshops, and student tech event collaborations.
+            {t.contact.subtitle}
           </p>
 
           {/* Interactive Quick Form */}
           <form onSubmit={handleSubmit} className="bg-[#1A1A1A] p-6 sm:p-8 border border-white/10 space-y-4 max-w-xl">
             <h3 className="font-display text-2xl text-white uppercase tracking-wider mb-2 flex items-center justify-between">
-              <span>Direct Message</span>
+              <span>{t.contact.title}</span>
               <span className="text-xs font-['Outfit'] text-[#E6192E] uppercase">24h Response</span>
             </h3>
 
             {submitted ? (
               <div className="p-4 bg-[#E6192E]/20 border border-[#E6192E] text-white flex items-center gap-3 animate-in fade-in duration-200">
-                <CheckCircle2 size={24} className="text-[#E6192E] shrink-0" />
+                <CheckCircle2 size={24} className="text-[#E6192E]" />
                 <span className="font-['Outfit'] font-bold text-sm">
-                  Message sent successfully! Shadin will respond shortly.
+                  {t.contact.successMessage}
                 </span>
               </div>
             ) : (
@@ -56,7 +57,7 @@ export const Contact: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-['Outfit'] font-bold text-white/40 uppercase mb-1">
-                      Your Name
+                      {t.contact.nameLabel}
                     </label>
                     <input
                       type="text"
@@ -70,7 +71,7 @@ export const Contact: React.FC = () => {
 
                   <div>
                     <label className="block text-xs font-['Outfit'] font-bold text-white/40 uppercase mb-1">
-                      Email Address
+                      {t.contact.emailLabel}
                     </label>
                     <input
                       type="email"
@@ -85,12 +86,12 @@ export const Contact: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-['Outfit'] font-bold text-white/40 uppercase mb-1">
-                    Project / Inquiry Details
+                    {t.contact.messageLabel}
                   </label>
                   <textarea
                     rows={3}
                     required
-                    placeholder="Tell me about your web, AI, or IoT project..."
+                    placeholder="..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full bg-[#0A0404] border border-white/10 focus:border-[#E6192E] px-4 py-2.5 text-sm text-white font-['Outfit'] outline-none transition-colors resize-none"
@@ -99,10 +100,9 @@ export const Contact: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-[#E6192E] text-white font-display text-2xl uppercase tracking-wider hover:bg-white hover:text-[#0A0404] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#E6192E]/20"
+                  className="w-full py-3.5 bg-[#E6192E] text-white font-['Outfit'] font-bold text-sm uppercase tracking-wider hover:bg-white hover:text-black transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
                 >
-                  <Send size={20} />
-                  <span>SEND A MESSAGE →</span>
+                  <Send size={16} /> {t.contact.sendButton}
                 </button>
               </>
             )}
@@ -113,7 +113,7 @@ export const Contact: React.FC = () => {
         <div className="lg:col-span-5 space-y-6">
           {/* Email Card */}
           <div
-            onClick={() => copyToClipboard('mailshadin@gmail.com', 'email')}
+            onClick={() => copyToClipboard('mailnasirernar@gmail.com', 'email')}
             className="flex items-center gap-6 p-4 sm:p-5 bg-[#1A1A1A] border border-white/10 hover:border-[#E6192E] transition-all group cursor-pointer relative"
           >
             <div className="w-12 h-12 bg-[#0A0404] border border-white/10 flex items-center justify-center group-hover:border-[#E6192E] shrink-0">
@@ -122,7 +122,7 @@ export const Contact: React.FC = () => {
             <div className="flex-1 min-w-0">
               <p className="font-['Outfit'] font-bold text-white/40 uppercase text-xs">Email</p>
               <p className="font-display text-xl sm:text-2xl text-white group-hover:text-[#E6192E] transition-colors truncate">
-                mailshadin@gmail.com
+                mailnasirernar@gmail.com
               </p>
             </div>
             <div className="text-white/40 group-hover:text-[#E6192E] shrink-0">
@@ -137,7 +137,7 @@ export const Contact: React.FC = () => {
 
           {/* LinkedIn Card */}
           <a
-            href="https://linkedin.com/in/shadin-kappachali"
+            href="https://linkedin.com/in/nasir-ernar"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-6 p-4 sm:p-5 bg-[#1A1A1A] border border-white/10 hover:border-[#E6192E] transition-all group cursor-pointer"
@@ -148,14 +148,14 @@ export const Contact: React.FC = () => {
             <div className="flex-1 min-w-0">
               <p className="font-['Outfit'] font-bold text-white/40 uppercase text-xs">LinkedIn</p>
               <p className="font-display text-xl sm:text-2xl text-white group-hover:text-[#E6192E] transition-colors truncate">
-                linkedin.com/in/shadin-kappachali
+                linkedin.com/in/nasir-ernar
               </p>
             </div>
           </a>
 
           {/* GitHub Card */}
           <a
-            href="https://github.com/shadinkappachali"
+            href="https://github.com/nasirernar"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-6 p-4 sm:p-5 bg-[#1A1A1A] border border-white/10 hover:border-[#E6192E] transition-all group cursor-pointer"
@@ -166,7 +166,7 @@ export const Contact: React.FC = () => {
             <div className="flex-1 min-w-0">
               <p className="font-['Outfit'] font-bold text-white/40 uppercase text-xs">GitHub</p>
               <p className="font-display text-xl sm:text-2xl text-white group-hover:text-[#E6192E] transition-colors truncate">
-                github.com/shadinkappachali
+                github.com/nasirernar
               </p>
             </div>
           </a>

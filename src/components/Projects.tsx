@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { PROJECTS } from '../data/portfolioData';
 import { Project } from '../types';
-import { ArrowUpRight, Box, Globe, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Box } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ProjectsProps {
   onSelectProject: (project: Project) => void;
@@ -9,6 +10,7 @@ interface ProjectsProps {
 
 export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const { t } = useLanguage();
 
   const filteredProjects = activeCategory === 'all'
     ? PROJECTS
@@ -22,15 +24,18 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
             <h2 className="font-display text-5xl sm:text-6xl md:text-7xl text-white uppercase tracking-tight">
-              FEATURED <span className="text-[#E6192E]">PROJECTS</span>
+              {t.projects.sectionTitle}
             </h2>
+            <p className="font-['Outfit'] text-white/60 text-base sm:text-lg mt-2">
+              {t.projects.subtitle}
+            </p>
             <div className="w-24 h-1 bg-[#E6192E] mt-3"></div>
           </div>
 
           {/* Category Filter Pills */}
           <div className="flex flex-wrap gap-2">
             {[
-              { id: 'all', label: 'ALL PROJECTS' },
+              { id: 'all', label: t.projects.all },
               { id: 'web', label: 'WEB & PLATFORMS' },
               { id: 'ai', label: 'AI & VISION' },
               { id: 'ecommerce', label: '3D & E-COMMERCE' },
@@ -38,7 +43,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 font-['Outfit'] font-bold text-xs uppercase tracking-wider transition-all border ${
+                className={`px-4 py-2 font-['Outfit'] font-bold text-xs uppercase tracking-wider transition-all border cursor-pointer ${
                   activeCategory === cat.id
                     ? 'bg-[#E6192E] text-white border-[#E6192E]'
                     : 'bg-[#1A1A1A] text-white/60 border-white/10 hover:border-white/40 hover:text-white'

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Globe } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface NavbarProps {
   onOpenContact: () => void;
@@ -9,6 +10,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenAdmin }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,10 +21,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenAdmin }) =>
   }, []);
 
   const navLinks = [
-    { label: 'Services', href: '#services' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Awards', href: '#awards' },
-    { label: 'Experience', href: '#experience' },
+    { label: t.nav.services, href: '#services' },
+    { label: t.nav.projects, href: '#projects' },
+    { label: t.nav.skills, href: '#skills' },
+    { label: t.nav.experience, href: '#experience' },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -48,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenAdmin }) =>
           href="#"
           className="font-display text-2xl sm:text-3xl text-white uppercase tracking-tight hover:text-[#E6192E] transition-colors flex items-center gap-2 group"
         >
-          <span>SHADIN KAPPACHALI</span>
+          <span>NASIR ERNAR</span>
           <span className="inline-block w-2 h-2 rounded-full bg-[#E6192E] group-hover:scale-150 transition-transform"></span>
         </a>
 
@@ -56,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenAdmin }) =>
         <div className="hidden md:flex gap-8 items-center">
           {navLinks.map((link) => (
             <a
-              key={link.label}
+              key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
               className="font-['Outfit'] font-bold text-sm text-white/70 hover:text-[#E6192E] uppercase tracking-wider transition-colors duration-200"
@@ -65,21 +67,66 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenAdmin }) =>
             </a>
           ))}
           
+          {/* Language Switcher Pill */}
+          <div className="flex items-center bg-[#1A1A1A] border border-white/15 p-1">
+            <Globe size={14} className="text-[#E6192E] ml-2 mr-1" />
+            <button
+              onClick={() => setLanguage('ru')}
+              className={`px-2.5 py-1 text-xs font-['Outfit'] font-bold uppercase transition-all cursor-pointer ${
+                language === 'ru'
+                  ? 'bg-[#E6192E] text-white'
+                  : 'text-white/60 hover:text-white'
+              }`}
+            >
+              RU
+            </button>
+            <button
+              onClick={() => setLanguage('kk')}
+              className={`px-2.5 py-1 text-xs font-['Outfit'] font-bold uppercase transition-all cursor-pointer ${
+                language === 'kk'
+                  ? 'bg-[#E6192E] text-white'
+                  : 'text-white/60 hover:text-white'
+              }`}
+            >
+              ҚАЗ
+            </button>
+          </div>
+
           <button
             onClick={onOpenContact}
-            className="px-6 py-2.5 bg-[#E6192E] text-white font-['Outfit'] font-bold text-sm uppercase tracking-wider hover:bg-white hover:text-[#0A0404] hover:scale-95 active:scale-90 transition-all duration-200 shadow-lg shadow-[#E6192E]/20"
+            className="px-6 py-2.5 bg-[#E6192E] text-white font-['Outfit'] font-bold text-sm uppercase tracking-wider hover:bg-white hover:text-[#0A0404] hover:scale-95 active:scale-90 transition-all duration-200 shadow-lg shadow-[#E6192E]/20 cursor-pointer"
           >
-            GET IN TOUCH
+            {t.nav.getInTouch}
           </button>
         </div>
 
-        {/* Mobile Hamburger Toggle */}
-        <div className="flex items-center gap-3 md:hidden">
+        {/* Mobile Hamburger Toggle & Mobile Language switch */}
+        <div className="flex items-center gap-2 md:hidden">
+          {/* Language Switcher Mobile */}
+          <div className="flex items-center bg-[#1A1A1A] border border-white/15 p-0.5 mr-1">
+            <button
+              onClick={() => setLanguage('ru')}
+              className={`px-2 py-0.5 text-[11px] font-['Outfit'] font-bold uppercase ${
+                language === 'ru' ? 'bg-[#E6192E] text-white' : 'text-white/60'
+              }`}
+            >
+              RU
+            </button>
+            <button
+              onClick={() => setLanguage('kk')}
+              className={`px-2 py-0.5 text-[11px] font-['Outfit'] font-bold uppercase ${
+                language === 'kk' ? 'bg-[#E6192E] text-white' : 'text-white/60'
+              }`}
+            >
+              ҚАЗ
+            </button>
+          </div>
+
           <button
             onClick={onOpenContact}
             className="px-3 py-1.5 bg-[#E6192E] text-white font-['Outfit'] font-bold text-xs uppercase tracking-wider"
           >
-            TOUCH
+            {t.nav.getInTouch}
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -96,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenAdmin }) =>
         <div className="md:hidden bg-[#0A0404] border-b border-white/10 px-6 py-6 space-y-4 animate-in slide-in-from-top-4 duration-200">
           {navLinks.map((link) => (
             <a
-              key={link.label}
+              key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
               className="block font-['Bebas_Neue'] text-2xl text-white/80 hover:text-[#E6192E] tracking-wider uppercase"
@@ -112,7 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenAdmin }) =>
               }}
               className="w-full py-3 bg-[#E6192E] text-white font-['Outfit'] font-bold text-sm uppercase tracking-wider text-center"
             >
-              GET IN TOUCH →
+              {t.nav.getInTouch} →
             </button>
             <button
               onClick={() => {

@@ -2,17 +2,22 @@ import React, { useState } from 'react';
 import { SERVICES } from '../data/portfolioData';
 import { Service } from '../types';
 import { ChevronRight, Layers, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const Services: React.FC = () => {
   const [selectedService, setSelectedService] = useState<Service | null>(null);
+  const { t } = useLanguage();
 
   return (
     <section className="py-20 sm:py-28 px-4 sm:px-8 md:px-16 max-w-[1280px] mx-auto" id="services">
       {/* Section Header */}
       <div className="mb-14">
         <h2 className="font-display text-5xl sm:text-6xl md:text-7xl text-white uppercase mb-3 tracking-tight">
-          WHAT I <span className="text-[#E6192E]">DO</span>
+          {t.services.sectionTitle}
         </h2>
+        <p className="font-['Outfit'] text-white/60 text-base sm:text-lg mb-4">
+          {t.services.subtitle}
+        </p>
         <div className="w-24 h-1 bg-[#E6192E]"></div>
       </div>
 

@@ -1,10 +1,12 @@
 import React from 'react';
 import { WORK_EXPERIENCE, AWARDS } from '../data/portfolioData';
-import { Briefcase, Award, CheckCircle } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const Experience: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
-    <section className="py-20 sm:py-28 bg-[#0A0404]" id="experience">
+    <section className="py-20 sm:py-28 bg-[#0A0404]/80 backdrop-blur-sm" id="experience">
       <div className="px-4 sm:px-8 md:px-16 max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24">
         
         {/* Work Experience */}
@@ -12,7 +14,7 @@ export const Experience: React.FC = () => {
           <div className="flex items-center gap-4">
             <span className="material-symbols-outlined text-[#E6192E] text-3xl">work</span>
             <h2 className="font-display text-4xl sm:text-5xl text-white uppercase tracking-wider">
-              WORK EXPERIENCE
+              {t.experience.titleWork}
             </h2>
           </div>
 
@@ -54,7 +56,7 @@ export const Experience: React.FC = () => {
           <div className="flex items-center gap-4">
             <span className="material-symbols-outlined text-[#E6192E] text-3xl">military_tech</span>
             <h2 className="font-display text-4xl sm:text-5xl text-white uppercase tracking-wider">
-              LEADERSHIP & AWARDS
+              {t.experience.titleCertifications}
             </h2>
           </div>
 

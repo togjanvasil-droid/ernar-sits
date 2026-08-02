@@ -32,7 +32,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
       number: `0${Math.floor(Math.random() * 90) + 5}`,
       title: newTitle.toUpperCase(),
       category: newCategory,
-      subtitle: `${newCategory.toUpperCase()} PLATFORM • SHADIN KAPPACHALI`,
+      subtitle: `${newCategory.toUpperCase()} PLATFORM • NASIR ERNAR`,
       description: newDesc,
       image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
       tags: ['React', 'TypeScript', 'Node.js'],
@@ -63,7 +63,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
           <div className="flex items-center gap-3">
             <Shield className="text-[#E6192E]" size={24} />
             <h3 className="font-display text-2xl text-white uppercase tracking-wider">
-              SHADIN System Admin Portal
+              NASIR System Admin Portal
             </h3>
           </div>
           <button onClick={onClose} className="p-1 text-white/60 hover:text-white">

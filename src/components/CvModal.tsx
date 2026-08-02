@@ -1,6 +1,7 @@
 import React from 'react';
 import { PORTRAIT_IMAGE } from '../data/portfolioData';
-import { X, Download, Printer, CheckCircle, GraduationCap, Award, Briefcase, Mail, MapPin, Globe } from 'lucide-react';
+import { X, Printer, GraduationCap, Mail, MapPin, Globe, CheckCircle, Award } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface CvModalProps {
   isOpen: boolean;
@@ -8,6 +9,8 @@ interface CvModalProps {
 }
 
 export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
+  const { t } = useLanguage();
+
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -26,18 +29,18 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
         {/* Top Actions */}
         <div className="sticky top-0 z-20 bg-[#0A0404] px-6 py-4 border-b border-white/10 flex justify-between items-center print:hidden">
           <h3 className="font-display text-2xl text-white uppercase tracking-wider">
-            Curriculum Vitae • Shadin Kappachali
+            {t.cvModal.title}
           </h3>
           <div className="flex items-center gap-3">
             <button
               onClick={handlePrint}
-              className="px-4 py-1.5 bg-[#E6192E] text-white font-['Outfit'] font-bold text-xs uppercase flex items-center gap-1.5 hover:bg-white hover:text-black transition-colors"
+              className="px-4 py-1.5 bg-[#E6192E] text-white font-['Outfit'] font-bold text-xs uppercase flex items-center gap-1.5 hover:bg-white hover:text-black transition-colors cursor-pointer"
             >
-              <Printer size={14} /> Print / Save PDF
+              <Printer size={14} /> {t.cvModal.print}
             </button>
             <button
               onClick={onClose}
-              className="p-1 text-white/60 hover:text-white"
+              className="p-1 text-white/60 hover:text-white cursor-pointer"
             >
               <X size={22} />
             </button>
@@ -51,20 +54,21 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 border-b border-white/10 pb-8 print:border-gray-300">
             <img
               src={PORTRAIT_IMAGE}
-              alt="Shadin Kappachali"
-              className="w-24 h-24 sm:w-28 sm:h-28 object-cover border-2 border-[#E6192E] grayscale"
+              alt="Nasir Ernar"
+              referrerPolicy="no-referrer"
+              className="w-24 h-24 sm:w-28 sm:h-28 object-cover border-2 border-[#E6192E]"
             />
             <div className="space-y-2 text-center sm:text-left flex-1">
               <h1 className="font-display text-4xl sm:text-5xl text-white print:text-black uppercase">
-                SHADIN KAPPACHALI
+                NASIR ERNAR
               </h1>
               <p className="font-['Outfit'] text-[#E6192E] font-bold text-sm uppercase tracking-wider">
                 Full-Stack & Flutter Developer • AI & Robotics Trainer
               </p>
               <div className="flex flex-wrap justify-center sm:justify-start gap-4 text-xs text-white/60 print:text-gray-600 font-['Outfit'] pt-1">
-                <span className="flex items-center gap-1"><Mail size={12} /> mailshadin@gmail.com</span>
+                <span className="flex items-center gap-1"><Mail size={12} /> mailnasirernar@gmail.com</span>
                 <span className="flex items-center gap-1"><MapPin size={12} /> Kerala, India</span>
-                <span className="flex items-center gap-1"><Globe size={12} /> github.com/shadinkappachali</span>
+                <span className="flex items-center gap-1"><Globe size={12} /> github.com/nasirernar</span>
               </div>
             </div>
           </div>

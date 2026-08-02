@@ -10,18 +10,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
       <div className="flex flex-col md:flex-row justify-between items-center px-4 sm:px-8 md:px-16 gap-6 max-w-[1280px] mx-auto">
         {/* Brand Name */}
         <div className="font-display text-2xl sm:text-3xl text-[#E6192E] tracking-tight">
-          SHADIN KAPPACHALI
+          NASIR ERNAR
         </div>
 
         {/* Copyright notice */}
         <div className="font-['Outfit'] font-medium text-xs text-white/40 text-center uppercase tracking-widest leading-relaxed">
-          © 2024 SHADIN KAPPACHALI • FULL-STACK DEVELOPER • KMCT COLLEGE
+          © 2024 NASIR ERNAR • FULL-STACK DEVELOPER • KMCT COLLEGE
         </div>
 
         {/* Links */}
         <div className="flex gap-6 items-center">
           <a
-            href="https://linkedin.com/in/shadin-kappachali"
+            href="https://linkedin.com/in/nasir-ernar"
             target="_blank"
             rel="noopener noreferrer"
             className="text-white/40 hover:text-white transition-colors font-['Outfit'] font-medium text-xs uppercase"
@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           </a>
 
           <a
-            href="https://github.com/shadinkappachali"
+            href="https://github.com/nasirernar"
             target="_blank"
             rel="noopener noreferrer"
             className="text-white/40 hover:text-white transition-colors font-['Outfit'] font-medium text-xs uppercase"

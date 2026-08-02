@@ -2,16 +2,18 @@ import React, { useState } from 'react';
 import { GALLERY } from '../data/portfolioData';
 import { GalleryItem } from '../types';
 import { Maximize2, X, Calendar, Tag } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const Gallery: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
+  const { t } = useLanguage();
 
   return (
-    <section className="py-20 sm:py-28 bg-[#1a1111]">
+    <section className="py-20 sm:py-28 bg-[#1a1111]/80 backdrop-blur-sm">
       <div className="px-4 sm:px-8 md:px-16 max-w-[1280px] mx-auto">
         {/* Header */}
         <h2 className="font-display text-5xl sm:text-6xl md:text-7xl text-white uppercase mb-12 sm:mb-16 tracking-tight">
-          GALLERY • <span className="text-[#E6192E]">WORKSHOPS</span>
+          {t.gallery.title}
         </h2>
 
         {/* Gallery Grid */}
